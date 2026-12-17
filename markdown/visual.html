@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Examples" href="example.html" />
-    <link rel="prev" title="Full Waveform Inversion Tutorial" href="fwat.html" /> 
+    <link rel="prev" title="FWAT skills for Codex" href="skills.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html#installation">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cube2sph.html">Cube2sph Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fwat.html">Full Waveform Inversion Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skills.html">FWAT skills for Codex</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Visualization for Model</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#parameter-file">Parameter File</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#specified-directories">Specified Directories</a></li>
@@ -104,7 +105,7 @@
 <h2>Parameter File<a class="headerlink" href="#parameter-file" title="Link to this heading"></a></h2>
 <p>This section outlines the parameters used for visualizing slices and event kernels in the <code class="docutils literal notranslate"><span class="pre">cube2sph</span></code> utility. The template is as below:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
-<span class="nv">specfem_dir</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/specfem3d-cube2sph/&quot;</span>
+<span class="nv">specfem_dir</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/specfem3d-cube2sph/"</span>
 <span class="nv">cube2sph_dir</span><span class="o">=</span><span class="nv">$specfem_dir</span>/utils/cube2sph/
 <span class="nv">NPROC</span><span class="o">=</span><span class="m">80</span>
 
@@ -132,8 +133,8 @@
 <span class="nv">SOLVER_DIR</span><span class="o">=</span>../../solver/
 
 <span class="c1">#parameters to interpolate</span>
-<span class="nv">MODEL_SET</span><span class="o">=</span><span class="s2">&quot;G0&quot;</span>
-<span class="nv">KERNEL_SET</span><span class="o">=</span><span class="s2">&quot;dGsp dGcp&quot;</span>
+<span class="nv">MODEL_SET</span><span class="o">=</span><span class="s2">"G0"</span>
+<span class="nv">KERNEL_SET</span><span class="o">=</span><span class="s2">"dGsp dGcp"</span>
 
 <span class="c1"># plot event kernels</span>
 <span class="nv">PLOT_EVT_KERNEL</span><span class="o">=</span><span class="m">0</span>
@@ -251,7 +252,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fwat.html" class="btn btn-neutral float-left" title="Full Waveform Inversion Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="skills.html" class="btn btn-neutral float-left" title="FWAT skills for Codex" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="example.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="install.html#installation">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cube2sph.html">Cube2sph Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fwat.html">Full Waveform Inversion Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skills.html">FWAT skills for Codex</a></li>
 <li class="toctree-l1"><a class="reference internal" href="visual.html">Visualization for Model</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#example-fwi-with-a-checkerboard-model-ned-based">Example: FWI with a Checkerboard Model (NED-based)</a><ul>
@@ -223,7 +224,7 @@ cp<span class="w"> </span>-r<span class="w"> </span>DATABASES_MPI<span class="w"
 <span class="nv">NPROC_MEASURE</span><span class="o">=</span><span class="m">16</span>
 
 <span class="c1"># Platform: local, slurm, or pbs</span>
-<span class="nv">PLATFORM</span><span class="o">=</span><span class="s2">&quot;local&quot;</span>
+<span class="nv">PLATFORM</span><span class="o">=</span><span class="s2">"local"</span>
 
 <span class="c1"># Local execution settings</span>
 <span class="nv">USE_IO_TMPDIR</span><span class="o">=</span><span class="m">0</span>
@@ -232,6 +233,12 @@ cp<span class="w"> </span>-r<span class="w"> </span>DATABASES_MPI<span class="w"
 </section>
 <section id="step-5-forward-simulation">
 <h3>Step 5: Forward Simulation<a class="headerlink" href="#step-5-forward-simulation" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This checkerboard example deliberately replaces observations in <code class="docutils literal notranslate"><span class="pre">fwat_data/</span></code> with synthetics.
+Use a separate run directory with its own <code class="docutils literal notranslate"><span class="pre">fwat_data/</span></code> to preserve existing observations.
+The <a class="reference internal" href="skills.html"><span class="std std-doc">FWAT skills guide</span></a> explains how to check the destination before launching.</p>
+</div>
 <p>Generate synthetic data using the checkerboard model (approximately 10 seconds on RTX 4070):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>run_forward.sh
 </pre></div>
@@ -291,7 +298,7 @@ ls<span class="w"> </span>optimize/MODEL_M*/
 <li><p><strong>Monitor runtime</strong>: Check the first iteration’s runtime to estimate total inversion time. Adjust <code class="docutils literal notranslate"><span class="pre">NPROC_MEASURE</span></code> or number of nodes if jobs are slow.</p></li>
 <li><p><strong>Adjust smoothing parameters</strong>: If the inversion produces oscillatory models, increase <code class="docutils literal notranslate"><span class="pre">SMOOTHING</span></code> in <code class="docutils literal notranslate"><span class="pre">fwat.yaml</span></code>.</p></li>
 <li><p><strong>Data quality</strong>: Ensure input seismic data are in SAC format with correct headers.</p></li>
-<li><p><strong>Restart from checkpoint</strong>: If an inversion is interrupted, simply rerun <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">run_fwi.sh</span></code> to resume from the last saved iteration.</p></li>
+<li><p><strong>Restart from checkpoint</strong> — Check active jobs and compare <code class="docutils literal notranslate"><span class="pre">fwat_params/lbfgs.yaml</span></code> with the model, kernels and logs before resuming. See the <a class="reference internal" href="skills.html"><span class="std std-doc">FWAT skills guide</span></a> for a restart example.</p></li>
 </ul>
 </section>
 </section>

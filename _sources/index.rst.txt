@@ -8,6 +8,7 @@ Welcome to FWAT
    markdown/install.md
    markdown/cube2sph.md
    markdown/fwat.md
+   markdown/skills.md
    markdown/visual.md 
    markdown/example.md
 ..    markdown/gallery.md

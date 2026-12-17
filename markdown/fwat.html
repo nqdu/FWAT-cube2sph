@@ -19,7 +19,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Visualization for Model" href="visual.html" />
+    <link rel="next" title="FWAT skills for Codex" href="skills.html" />
     <link rel="prev" title="Cube2sph Tutorial" href="cube2sph.html" /> 
 </head>
 
@@ -95,6 +95,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="skills.html">FWAT skills for Codex</a></li>
 <li class="toctree-l1"><a class="reference internal" href="visual.html">Visualization for Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="example.html">Examples</a></li>
 </ul>
@@ -138,22 +139,22 @@
 <span class="nt">simulation</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">DUMP_WAVEFIELDS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
 
-<span class="w">  </span><span class="nt">types</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;noise&quot;</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># simulation types: noise/tele/sks/rf</span>
-<span class="w">  </span><span class="nt">weights</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># weight for each simu type, used for multiple simu types, e.g., [&quot;noise&quot;,&quot;tele&quot;], [0.5,0.5]</span>
+<span class="w">  </span><span class="nt">types</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"noise"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># simulation types: noise/tele/sks/rf</span>
+<span class="w">  </span><span class="nt">weights</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># weight for each simu type, used for multiple simu types, e.g., ["noise","tele"], [0.5,0.5]</span>
 
 <span class="w">  </span><span class="c1"># # &lt; 0 NO ADAPTIVE WEIGHTS, &gt;=0 use this iteration misfit to compute weights chi = \sum chi_i * w_i</span>
 <span class="w">  </span><span class="c1"># chi = \sum_i L_i(x) / L_i(x0) / |g_i(x0)| * w_i, and weights will be re-written as (w_i / L_i(x0) / |g_i(x0)|)</span>
 <span class="w">  </span><span class="nt">iter_wts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w"> </span>
 
 <span class="w">  </span><span class="c1"># Normalization by gradient norm or misfit at iter_wts, if iter_wts &gt;= 0</span>
-<span class="w">  </span><span class="nt">norm_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;misfit&#39;</span><span class="w"> </span><span class="c1"># gradient or misfit</span>
+<span class="w">  </span><span class="nt">norm_type</span><span class="p">:</span><span class="w"> </span><span class="s">'misfit'</span><span class="w"> </span><span class="c1"># gradient or misfit</span>
 
 
 <span class="c1"># Measurements block, for computing adjoint source</span>
 <span class="nt">measure</span><span class="p">:</span>
 <span class="w">  </span><span class="c1"># tele seismic</span>
 <span class="w">  </span><span class="nt">tele</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&#39;Z&#39;</span><span class="p p-Indicator">,</span><span class="s">&#39;R&#39;</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># components used </span>
+<span class="w">    </span><span class="nt">COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'Z'</span><span class="p p-Indicator">,</span><span class="s">'R'</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># components used </span>
 <span class="w">    </span><span class="nt">CH_CODE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BX</span><span class="w">   </span><span class="c1"># CH_CODE</span>
 <span class="w">    </span><span class="nt">FILTER_BANDS</span><span class="p">:</span><span class="w"> </span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">5.</span><span class="p p-Indicator">,</span><span class="nv">50.</span><span class="p p-Indicator">]</span>
@@ -162,7 +163,7 @@
 <span class="w">    </span><span class="nt">ADJSRC_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w"> </span><span class="c1"># 2 (l2),cross-conv,cc_time_dd</span>
 
 <span class="w">  </span><span class="nt">noise</span><span class="p">:</span><span class="w"> </span><span class="c1"># multichannel noise </span>
-<span class="w">    </span><span class="nt">CC_COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&#39;ZZ&#39;</span><span class="p p-Indicator">,</span><span class="s">&#39;TT&#39;</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># {SOURCE-COMP}{RECEIVER-COMP}</span>
+<span class="w">    </span><span class="nt">CC_COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'ZZ'</span><span class="p p-Indicator">,</span><span class="s">'TT'</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># {SOURCE-COMP}{RECEIVER-COMP}</span>
 <span class="w">    </span><span class="nt">CH_CODE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BX</span><span class="w">   </span><span class="c1"># CH_CODE</span>
 <span class="w">    </span><span class="nt">FILTER_BANDS</span><span class="p">:</span><span class="w">  </span><span class="c1"># filter bands used, in s, [T_min,Tmax]</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">20.</span><span class="p p-Indicator">,</span><span class="nv">40.</span><span class="p p-Indicator">]</span>
@@ -186,7 +187,7 @@
 
 <span class="w">  </span><span class="c1"># sks </span>
 <span class="w">  </span><span class="nt">sks</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&#39;R&#39;</span><span class="p p-Indicator">,</span><span class="s">&#39;T&#39;</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># components used </span>
+<span class="w">    </span><span class="nt">COMPS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'R'</span><span class="p p-Indicator">,</span><span class="s">'T'</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># components used </span>
 <span class="w">    </span><span class="nt">CH_CODE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BX</span><span class="w">   </span><span class="c1"># CH_CODE</span>
 <span class="w">    </span><span class="nt">FILTER_BANDS</span><span class="p">:</span><span class="w"> </span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">5.</span><span class="p p-Indicator">,</span><span class="nv">50.</span><span class="p p-Indicator">]</span>
@@ -414,14 +415,14 @@ Example: <code class="docutils literal notranslate"><span class="pre">[]</span><
 <span class="nt">iter_ls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="nt">first_ls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
 
-<span class="c1"># FLAG: str one of[&#39;INIT&#39;,&#39;GRAD&#39;,&#39;PREC&#39;,&#39;CONV&#39;,&#39;NSTE&#39;,&#39;FAIL&#39;]</span>
-<span class="c1">#     = &#39;INIT&#39; must be used for first iteration</span>
-<span class="c1">#     = &#39;GRAD&#39; the user must compute the cost and (preconditioned) gradient at current point x.  </span>
-<span class="c1">#     = &#39;PREC&#39; the user must multiply the vector self.q_plb by its preconditioner.  </span>
-<span class="c1">#     = &#39;CONV&#39; a minimizer has been found.  </span>
-<span class="c1">#     = &#39;NSTE&#39; a new step is performed.    </span>
-<span class="c1">#     = &#39;FAIL&#39; the linesearch has failed. </span>
-<span class="nt">flag</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;INIT&#39;</span><span class="w">   </span>
+<span class="c1"># FLAG: str one of['INIT','GRAD','PREC','CONV','NSTE','FAIL']</span>
+<span class="c1">#     = 'INIT' must be used for first iteration</span>
+<span class="c1">#     = 'GRAD' the user must compute the cost and (preconditioned) gradient at current point x.  </span>
+<span class="c1">#     = 'PREC' the user must multiply the vector self.q_plb by its preconditioner.  </span>
+<span class="c1">#     = 'CONV' a minimizer has been found.  </span>
+<span class="c1">#     = 'NSTE' a new step is performed.    </span>
+<span class="c1">#     = 'FAIL' the linesearch has failed. </span>
+<span class="nt">flag</span><span class="p">:</span><span class="w"> </span><span class="s">'INIT'</span><span class="w">   </span>
 
 <span class="c1"># line search</span>
 <span class="nt">M1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-4</span><span class="w"> </span><span class="c1"># Wolfe conditions parameter 1 (Nocedal value)</span>
@@ -547,7 +548,7 @@ For multi-channel noise simulation, provide the following files:</p>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_rot_file</span><span class="p">(</span><span class="n">mydict</span><span class="p">:</span><span class="nb">dict</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fio</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fio</span><span class="p">:</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="n">fio</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">while</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
@@ -555,7 +556,7 @@ For multi-channel noise simulation, provide the following files:</p>
             
             <span class="c1"># get keys</span>
             <span class="n">info</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-            <span class="n">key</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39;_&#39;</span> <span class="o">+</span> <span class="n">info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'_'</span> <span class="o">+</span> <span class="n">info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
             <span class="c1"># get values, 3x3 matrix</span>
             <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -575,44 +576,44 @@ For multi-channel noise simulation, provide the following files:</p>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Usage: python merge_rot_file.py path ...&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;example: python merge_rot_file.py src_rec&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Usage: python merge_rot_file.py path ..."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"example: python merge_rot_file.py src_rec"</span><span class="p">)</span>
         <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     
     <span class="n">path</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="c1"># get all rot files, start with rot_*_[ZZ/TT/RR]</span>
-    <span class="n">input_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_*_*&quot;</span><span class="p">)</span>
+    <span class="n">input_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_*_*"</span><span class="p">)</span>
 
     <span class="c1"># got all names</span>
     <span class="n">all_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">input_files</span><span class="p">:</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span>
         <span class="n">all_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
     <span class="c1"># loop each names</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">all_names</span><span class="p">:</span>
         <span class="n">mydict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-        <span class="n">filenames</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_*&quot;</span><span class="p">)</span>
+        <span class="n">filenames</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_*"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">filenames</span><span class="p">:</span>
-            <span class="k">if</span> <span class="sa">f</span><span class="s2">&quot;rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_&quot;</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">if</span> <span class="sa">f</span><span class="s2">"rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_"</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">mydict</span> <span class="o">=</span> <span class="n">read_rot_file</span><span class="p">(</span><span class="n">mydict</span><span class="p">,</span><span class="n">f</span><span class="p">)</span>
 
                 <span class="c1"># remove the file after reading</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
         
         <span class="c1"># write merged file</span>
-        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fio</span><span class="p">:</span>
+        <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/rot_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span><span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fio</span><span class="p">:</span>
             <span class="n">keys</span><span class="o">=</span>  <span class="nb">sorted</span><span class="p">(</span><span class="n">mydict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
             <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-                <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span>
-                <span class="n">fio</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span>
+                <span class="n">fio</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">a</span> <span class="o">=</span> <span class="n">mydict</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-                    <span class="n">fio</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">fio</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 
 </pre></div>
@@ -675,7 +676,7 @@ Options:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">pbs</span></code> – Run on a PBS-based cluster.</p></li>
 </ul>
 <p>Example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PLATFORM</span><span class="o">=</span><span class="s2">&quot;slurm&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PLATFORM</span><span class="o">=</span><span class="s2">"slurm"</span>
 </pre></div>
 </div>
 </li>
@@ -701,6 +702,12 @@ Options:</p>
 </section>
 <section id="run-fwi-sh-and-run-forward-sh">
 <h3><code class="docutils literal notranslate"><span class="pre">run_fwi.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">run_forward.sh</span></code><a class="headerlink" href="#run-fwi-sh-and-run-forward-sh" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_forward.sh</span></code> overwrites matching observations in <code class="docutils literal notranslate"><span class="pre">fwat_data/</span></code> with synthetics.
+Skip it when inverting existing observations. Both inversion scripts run their own forward solves.</p>
+</div>
+<p>The <a class="reference internal" href="skills.html"><span class="std std-doc">FWAT skills for Codex</span></a> can help you choose a launcher, check run inputs and review a restart before submitting jobs.</p>
 <p>These scripts implement several functions to add SLURM job headers, enabling execution on a cluster. Both scripts leverage the job array capabilities of SLURM.</p>
 <p>The functions included are:</p>
 <ul class="simple">
@@ -800,7 +807,7 @@ python<span class="w"> </span>auto_kergen.py<span class="w"> </span>dtti<span cl
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="cube2sph.html" class="btn btn-neutral float-left" title="Cube2sph Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="visual.html" class="btn btn-neutral float-right" title="Visualization for Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="skills.html" class="btn btn-neutral float-right" title="FWAT skills for Codex" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

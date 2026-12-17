@@ -545,6 +545,13 @@ Contains the shell environment setup and runtime options used by the workflow sc
 
 ### `run_fwi.sh` and `run_forward.sh`
 
+```{warning}
+`run_forward.sh` overwrites matching observations in `fwat_data/` with synthetics.
+Skip it when inverting existing observations. Both inversion scripts run their own forward solves.
+```
+
+The [FWAT skills for Codex](skills.md) can help you choose a launcher, check run inputs and review a restart before submitting jobs.
+
 These scripts implement several functions to add SLURM job headers, enabling execution on a cluster. Both scripts leverage the job array capabilities of SLURM.  
 
 The functions included are:

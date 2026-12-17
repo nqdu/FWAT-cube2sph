@@ -1,0 +1,236 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FWAT skills for Codex &mdash; FWAT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Visualization for Model" href="visual.html" />
+    <link rel="prev" title="Full Waveform Inversion Tutorial" href="fwat.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            FWAT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html#installation">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cube2sph.html">Cube2sph Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fwat.html">Full Waveform Inversion Tutorial</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FWAT skills for Codex</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#choose-a-skill">Choose a skill</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-the-skills">Install the skills</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-inputs-without-submitting-jobs">Check inputs without submitting jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plan-a-run-or-investigate-a-restart">Plan a run or investigate a restart</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="visual.html">Visualization for Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">FWAT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">FWAT skills for Codex</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/markdown/skills.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fwat-skills-for-codex">
+<h1>FWAT skills for Codex<a class="headerlink" href="#fwat-skills-for-codex" title="Link to this heading"></a></h1>
+<p>Use the four <a class="reference external" href="https://github.com/nqdu/FWAT-cube2sph/tree/devel/skills">FWAT skills</a>
+to check an installed run, choose a launcher or investigate an interrupted inversion.
+Start with <code class="docutils literal notranslate"><span class="pre">$fwat-workflow</span></code> and give Codex the path to the run directory containing
+<code class="docutils literal notranslate"><span class="pre">config.env</span></code>, <code class="docutils literal notranslate"><span class="pre">fwat_params/</span></code> and the installed shell scripts.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_forward.sh</span></code> overwrites observations in <code class="docutils literal notranslate"><span class="pre">fwat_data/</span></code> with synthetics for the events and channels it processes.
+If you already have observations, skip this step. Both inversion launchers run their own forward solves.
+For a synthetic experiment, use a separate run directory with its own observation files.</p>
+</div>
+<section id="choose-a-skill">
+<h2>Choose a skill<a class="headerlink" href="#choose-a-skill" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Skill</p></th>
+<th class="head"><p>Launcher</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Check inputs and choose a workflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$fwat-workflow</span></code></p></td>
+<td><p>Start here</p></td>
+</tr>
+<tr class="row-odd"><td><p>Generate synthetic observations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$fwat-forward</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_forward.sh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Run locally or monitor Slurm arrays</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$fwat-fwi</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_fwi.sh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Run parallel events in one allocation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$fwat-big-job</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_fwi_big_job.sh</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="install-the-skills">
+<h2>Install the skills<a class="headerlink" href="#install-the-skills" title="Link to this heading"></a></h2>
+<p>The skills are separate from the <a class="reference internal" href="install.html"><span class="std std-doc">FWAT installation</span></a>. Run the
+following Bash commands from the root of a <code class="docutils literal notranslate"><span class="pre">devel</span></code> checkout. They link all four
+skills into your user directory and skip existing entries.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.agents/skills"</span>
+<span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>fwat-workflow<span class="w"> </span>fwat-forward<span class="w"> </span>fwat-fwi<span class="w"> </span>fwat-big-job<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">target</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.agents/skills/</span><span class="nv">$name</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/skills/</span><span class="nv">$name</span><span class="s2">/SKILL.md"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-L<span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span>ln<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/skills/</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+<p>Keep the checkout in place. In Codex CLI, type <code class="docutils literal notranslate"><span class="pre">/skills</span></code> to verify the four names
+or type <code class="docutils literal notranslate"><span class="pre">$</span></code> to select a skill. If they are missing, check the links and restart
+Codex. See <a class="reference external" href="https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills">OpenAI’s skill discovery guide</a>
+for other installation locations.</p>
+</section>
+<section id="check-inputs-without-submitting-jobs">
+<h2>Check inputs without submitting jobs<a class="headerlink" href="#check-inputs-without-submitting-jobs" title="Link to this heading"></a></h2>
+<p>For a run with existing observations, try this prompt in Codex.</p>
+<blockquote>
+<div><p>Use <code class="docutils literal notranslate"><span class="pre">$fwat-workflow</span></code> to inspect /scratch/project/run01 for Slurm inversion.
+Keep my observed data intact. Report missing inputs and explain which launcher
+fits this setup. Do not change files or submit jobs.</p>
+</div></blockquote>
+<p>You can also run the read-only checker directly from the source checkout.
+Use Python with PyYAML installed and set <code class="docutils literal notranslate"><span class="pre">RUN</span></code> to the installed run directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">RUN</span><span class="o">=</span>/scratch/project/run01
+python<span class="w"> </span>skills/fwat-workflow/scripts/check_run.py<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">"</span><span class="w"> </span>fwi
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">fwi</span></code> for standard inversion, <code class="docutils literal notranslate"><span class="pre">big-job</span></code> for one allocation or <code class="docutils literal notranslate"><span class="pre">forward</span></code> to
+inspect the synthetic observation destinations. In <code class="docutils literal notranslate"><span class="pre">forward</span></code> mode the checker
+prints existing destination directories and resolves symlinks. It never runs
+the launcher.</p>
+<p>Exit code 0 means the static checks passed. Review any warnings, including
+observation overwrites. Exit code 1 means the checker found input issues.
+Exit code 2 means it could not complete the inspection or parse the arguments.
+Check MPI availability, scratch paths, scheduler settings and file contents
+separately. The checker does not source <code class="docutils literal notranslate"><span class="pre">config.env</span></code>.</p>
+<p>Before launching, check how the installed workers handle scratch storage.
+In particular, if <code class="docutils literal notranslate"><span class="pre">MYDIR</span></code> and <code class="docutils literal notranslate"><span class="pre">curr_dir</span></code> point to the same directory, the
+inversion workers on <code class="docutils literal notranslate"><span class="pre">devel</span></code> can delete the gradients they are about to copy.
+The inversion skills describe how to check this before running a job.</p>
+</section>
+<section id="plan-a-run-or-investigate-a-restart">
+<h2>Plan a run or investigate a restart<a class="headerlink" href="#plan-a-run-or-investigate-a-restart" title="Link to this heading"></a></h2>
+<p>Replace the example paths and resource counts with your own.</p>
+<p><strong>Synthetic observations</strong></p>
+<blockquote>
+<div><p>Use <code class="docutils literal notranslate"><span class="pre">$fwat-forward</span></code> to check /scratch/project/checkerboard. Identify the
+database used for the forward solve and list the observation destinations.
+Stop before writing any files.</p>
+</div></blockquote>
+<p><strong>One allocation</strong></p>
+<blockquote>
+<div><p>Use <code class="docutils literal notranslate"><span class="pre">$fwat-big-job</span></code> to plan /scratch/project/run01 on two Slurm nodes with
+64 ranks each. Check the per-event NPROC, measurement ranks and scratch
+staging. Show the command without submitting it.</p>
+</div></blockquote>
+<p><strong>Interrupted inversion</strong></p>
+<blockquote>
+<div><p>Use <code class="docutils literal notranslate"><span class="pre">$fwat-fwi</span></code> to inspect /scratch/project/run01. Compare the optimizer flag
+with the model directories, logs and active jobs. Identify the last completed
+stage and the next safe action. Do not reset the monitor or restart jobs.</p>
+</div></blockquote>
+<p>For L-BFGS, <code class="docutils literal notranslate"><span class="pre">INIT</span></code> starts event calculations on the current model, <code class="docutils literal notranslate"><span class="pre">GRAD</span></code> reuses
+accepted kernels for postprocessing, and <code class="docutils literal notranslate"><span class="pre">LS</span></code> evaluates a trial model. For
+example, if <code class="docutils literal notranslate"><span class="pre">iter</span></code> is 3 and the flag is <code class="docutils literal notranslate"><span class="pre">LS</span></code>, check <code class="docutils literal notranslate"><span class="pre">optimize/MODEL_M03.ls/</span></code>
+alongside <code class="docutils literal notranslate"><span class="pre">optimize/MODEL_M03/</span></code>. A rejected step can repeat <code class="docutils literal notranslate"><span class="pre">LS</span></code> without
+advancing the model. Count accepted models separately from launcher passes.</p>
+<p>For the underlying parameters and data layout, see the
+<a class="reference internal" href="fwat.html"><span class="std std-doc">Full Waveform Inversion Tutorial</span></a> and the <a class="reference internal" href="example.html"><span class="std std-doc">checkerboard example</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fwat.html" class="btn btn-neutral float-left" title="Full Waveform Inversion Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="visual.html" class="btn btn-neutral float-right" title="Visualization for Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

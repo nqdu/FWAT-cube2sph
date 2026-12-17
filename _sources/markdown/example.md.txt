@@ -139,6 +139,12 @@ USE_IO_TMPDIR=0
 
 ### Step 5: Forward Simulation
 
+```{warning}
+This checkerboard example deliberately replaces observations in `fwat_data/` with synthetics.
+Use a separate run directory with its own `fwat_data/` to preserve existing observations.
+The [FWAT skills guide](skills.md) explains how to check the destination before launching.
+```
+
 Generate synthetic data using the checkerboard model (approximately 10 seconds on RTX 4070):
 
 ```bash
@@ -201,7 +207,7 @@ cd plots/plot_model
 
 - **Data quality**: Ensure input seismic data are in SAC format with correct headers.
 
-- **Restart from checkpoint**: If an inversion is interrupted, simply rerun `bash run_fwi.sh` to resume from the last saved iteration.
+- **Restart from checkpoint** — Check active jobs and compare `fwat_params/lbfgs.yaml` with the model, kernels and logs before resuming. See the [FWAT skills guide](skills.md) for a restart example.
 
 ## Next Steps
 
