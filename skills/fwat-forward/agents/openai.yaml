@@ -1,0 +1,4 @@
+interface:
+  display_name: "FWAT Forward Modeling"
+  short_description: "Generate and verify synthetic FWAT observations"
+  default_prompt: "Use $fwat-forward to check my forward model and plan synthetic observation generation."

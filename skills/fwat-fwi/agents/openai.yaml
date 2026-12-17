@@ -1,0 +1,4 @@
+interface:
+  display_name: "FWAT Inversion"
+  short_description: "Run or resume FWAT inversion with run_fwi.sh"
+  default_prompt: "Use $fwat-fwi to inspect my inversion state and identify the next safe run_fwi.sh stage."

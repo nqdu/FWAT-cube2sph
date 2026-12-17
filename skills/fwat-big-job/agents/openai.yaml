@@ -1,0 +1,4 @@
+interface:
+  display_name: "FWAT Single Allocation"
+  short_description: "Plan parallel FWAT events in one allocation"
+  default_prompt: "Use $fwat-big-job to check inputs and size one Slurm allocation for my FWAT inversion."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FWAT Workflow"
+  short_description: "Prepare and check FWAT-cube2sph runs end to end"
+  default_prompt: "Use $fwat-workflow to check my run directory and plan the full FWAT inversion without launching jobs."
